@@ -1,23 +1,23 @@
 ---
-import Container from "@/components/partials/Container.astro"
-import Footer from "@/components/partials/Footer.astro"
-import Header from "@/components/partials/Header.astro"
-import SEO from "@/components/partials/SEO.astro"
-
-import "@/styles/tailwind.css"
-import { cn } from "@/utils/cn"
+import Container from "@/components/partials/Container.astro";
+import Footer from "@/components/partials/Footer.astro";
+import Footer1 from "@/components/partials/Footer1.astro";
+import Header from "@/components/partials/Header.astro";
+import SEO from "@/components/SEO/SEO.astro";
+import "@/styles/tailwind.css";
+import { cn } from "@/utils/cn";
 
 interface Props {
-	title: string
-	description: string
-	datePublished?: string
-	bodyStyle?: string
-	dateModified?: string
-	indexRobots?: string
-	type?: any
-	keywords?: string
-	ogImage?: any
-	containerOff?: boolean
+	title: string;
+	description: string;
+	datePublished?: string;
+	bodyStyle?: string;
+	dateModified?: string;
+	indexRobots?: string;
+	type?: any;
+	keywords?: string;
+	ogImage?: any;
+	class?: string;
 }
 
 const {
@@ -30,13 +30,17 @@ const {
 	description,
 	ogImage,
 	keywords,
-	containerOff,
-} = Astro.props
+	class: className,
+} = Astro.props;
 ---
 
 <html lang="ru" class="scroll-smooth subpixel-antialiased">
 	<head>
+		<!--
+    YM={true} - если есть Яндекс.Метрика
+    -->
 		<SEO
+			YM={false}
 			title={title}
 			description={description}
 			indexRobots={indexRobots}
@@ -46,26 +50,19 @@ const {
 			datePublished={datePublished}
 			dateModified={dateModified}
 		/>
-
-		<!-- #f8fafc и #eceef1 - BG красивый -->
+		<!-- 
+    #f8fafc и #eceef1
+    -->
 	</head>
 	<body
-		class={`${cn("flex min-h-[110vh] flex-col text-zinc-900 bg-[#f7f7f7]", bodyStyle)}`}
+		class={`${cn("flex min-h-[110vh] min-w-[320px] flex-col text-zinc-900 bg-white", className)}`}
 	>
-		<Header />
-		{
-			containerOff ? (
-				<div class="flex flex-col gap-12">
-					<slot />
-				</div>
-			) : (
-				<Container class="py-20">
-					<div class="flex flex-col gap-12">
-						<slot />
-					</div>
-				</Container>
-			)
-		}
-		<Footer />
+		<Header fixed={true} />
+		<Container class="py-20">
+			<div class="flex flex-col gap-12">
+				<slot />
+			</div>
+		</Container>
+		<Footer1 bottomWords={true} />
 	</body>
 </html>

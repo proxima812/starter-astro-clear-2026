@@ -1,7 +1,13 @@
 ---
-import { navigation } from "@/data/navigation"
-import NavList from "./NavList.astro"
-import { Icon } from "astro-icon/components"
+import { navigation } from "@/data/navigation";
+import NavList from "./NavList.astro";
+import { Icon } from "astro-icon/components";
+import Container from "../partials/Container.astro";
+
+interface Props {
+	fixed?: boolean;
+}
+const { fixed } = Astro.props;
 ---
 
 <nav class="hidden md:flex gap-5 items-center">
@@ -16,8 +22,7 @@ import { Icon } from "astro-icon/components"
 	id="menu-toggle"
 	type="button"
 	title="Мобильное меню"
-	class="md:hidden w-[40px] h-[36px] flex items-center justify-center
-	       bg-zinc-800 rounded-lg text-white"
+	class="md:hidden w-[40px] h-[36px] flex items-center justify-center bg-zinc-800 rounded-lg text-white"
 	aria-controls="mobile-menu"
 	aria-expanded="false"
 >
@@ -31,49 +36,47 @@ import { Icon } from "astro-icon/components"
 	role="dialog"
 	aria-modal="true"
 	aria-hidden="true"
-	class="fixed inset-x-0 top-[75px] z-50 h-[calc(100dvh-75px)]
-		bg-black/60 backdrop-blur-2xl
-		flex justify-center items-start p-12
-		opacity-0 pointer-events-none
-		transition-all duration-300 ease-out"
+	class={`${fixed ? "shadow-2xs fixed inset-x-0 top-[84px] z-50 h-[calc(100dvh-80px)] bg-white flex justify-center items-start opacity-0 pointer-events-none rounded-2xl transition-all duration-300 ease-out" : "absolute inset-x-0 top-[64px] z-50 h-[calc(100dvh-80px)] bg-white/90 flex justify-center items-start opacity-0 pointer-events-none border-t border-[0.6px] border-zinc-200 rounded-2xl transition-all duration-300 ease-out"} `}
 	style="view-transition-name: mobile-menu"
 >
-	<nav class="flex flex-col gap-6 items-start">
-		<NavList
-			navigation={navigation}
-			className="text-white text-2xl flex items-center gap-1"
-		/>
-	</nav>
+	<Container>
+		<div class="flex space-y-4 py-5 pointer-events-none flex-col">
+			<NavList
+				navigation={navigation}
+				className="text-zinc-700 text-xl flex items-center gap-1"
+			/>
+		</div>
+	</Container>
 </div>
 
 <script data-astro-exec>
-	const toggle = document.getElementById("menu-toggle")
-	const menu = document.getElementById("mobile-menu")
-	const body = document.body
+	const toggle = document.getElementById("menu-toggle");
+	const menu = document.getElementById("mobile-menu");
+	const body = document.body;
 
 	const openMenu = () => {
-		menu?.setAttribute("data-open", "")
-		menu?.setAttribute("aria-hidden", "false")
-		toggle?.setAttribute("aria-expanded", "true")
-		body.classList.add("overflow-hidden")
-	}
+		menu?.setAttribute("data-open", "");
+		menu?.setAttribute("aria-hidden", "false");
+		toggle?.setAttribute("aria-expanded", "true");
+		body.classList.add("overflow-hidden");
+	};
 
 	const closeMenu = () => {
-		menu?.removeAttribute("data-open")
-		menu?.setAttribute("aria-hidden", "true")
-		toggle?.setAttribute("aria-expanded", "false")
-		body.classList.remove("overflow-hidden")
-	}
+		menu?.removeAttribute("data-open");
+		menu?.setAttribute("aria-hidden", "true");
+		toggle?.setAttribute("aria-expanded", "false");
+		body.classList.remove("overflow-hidden");
+	};
 
 	toggle?.addEventListener("click", () => {
-		const isOpen = menu?.hasAttribute("data-open")
-		isOpen ? closeMenu() : openMenu()
-	})
+		const isOpen = menu?.hasAttribute("data-open");
+		isOpen ? closeMenu() : openMenu();
+	});
 
 	// Закрытие при клике по ссылке
-	menu?.addEventListener("click", e => {
-		if (e.target.closest("a")) closeMenu()
-	})
+	menu?.addEventListener("click", (e) => {
+		if (e.target.closest("a")) closeMenu();
+	});
 
 	// 💡 КЛЮЧЕВОЕ: закрываем меню при навигации Astro
 	// document.addEventListener("astro:before-preparation", closeMenu)
@@ -88,14 +91,14 @@ import { Icon } from "astro-icon/components"
 	}
 
 	#mobile-menu {
-		transform: translateY(-8px);
+		transform: translateY(-4px);
 	}
 
 	/* View Transitions animation */
 	@keyframes menu-fade-in {
 		from {
 			opacity: 0;
-			transform: translateY(-12px);
+			transform: translateY(-14px);
 		}
 		to {
 			opacity: 1;

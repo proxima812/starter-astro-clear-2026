@@ -1,7 +1,7 @@
-import { navigation } from "@/data/navigation"
-import { getCollection } from "astro:content"
+import { navigation } from "@/data/navigation";
+import { getCollection } from "astro:content";
 
-const posts = await getCollection("posts")
+const posts = await getCollection("posts");
 
 export const navigation_footer = [
 	{
@@ -11,7 +11,7 @@ export const navigation_footer = [
 
 	{
 		category: "Категория из коллекции",
-		colunm1: posts.map(post => ({
+		colunm1: posts.map((post) => ({
 			label: post.data.title,
 			href: `/posts/${post.id}/`,
 			// target: "_blank",
@@ -28,7 +28,35 @@ export const navigation_footer = [
 				href: "#",
 				target: "_blank",
 				icon: "mdi:progress-pencil",
-				style: "",
+				style: "underline-offset-4 text-blue-500 underline",
+			},
+			{
+				label: "Ссылка1",
+				href: "#",
+				target: "_blank",
+				icon: "mdi:progress-pencil",
+				style: "underline-offset-4 text-blue-500 underline",
+			},
+			{
+				label: "Ссылка1",
+				href: "#",
+				target: "_blank",
+				icon: "mdi:progress-pencil",
+				style: "underline-offset-4 text-blue-500 underline",
+			},
+			{
+				label: "Ссылка1",
+				href: "#",
+				target: "_blank",
+				icon: "mdi:progress-pencil",
+				style: "underline-offset-4 text-blue-500 underline",
+			},
+			{
+				label: "Ссылка1",
+				href: "#",
+				target: "_blank",
+				icon: "mdi:progress-pencil",
+				style: "underline-offset-4 text-blue-500 underline",
 			},
 			{
 				label: "Ссылка1",
@@ -39,4 +67,4 @@ export const navigation_footer = [
 			},
 		],
 	},
-]
+];

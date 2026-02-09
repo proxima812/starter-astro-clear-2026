@@ -1,0 +1,4 @@
+/public
+
+Поменяй ключ к indexNow, другой сделай.
+https://www.bing.com/indexnow/getstarted

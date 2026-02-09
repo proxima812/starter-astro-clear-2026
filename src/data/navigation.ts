@@ -1,29 +1,23 @@
-export type NavItem = {
-	label: string
-	href: string
-	target?: "_blank" | "_self"
-	icon?: string
-	style?: string
-}
-
-export const navigation: NavItem[] = [
+export const navigation = [
 	{
 		label: "Ссылка из navigation",
 		href: "#",
-		// target: "_blank",
+		target: "_self",
 		icon: "mdi:progress-pencil",
 		style: "",
 	},
 	{
-		label: "Ссылка",
+		label: "Ссылка1",
 		href: "#",
-		// target: "_blank",
+		target: "_self",
 		icon: "mdi:progress-pencil",
 		style: "",
 	},
 	{
-		label: "Ссылка",
+		label: "Ссылка2",
 		href: "#",
+		target: "_self",
+		icon: "mdi:progress-pencil",
 		style: "",
 	},
-]
+];

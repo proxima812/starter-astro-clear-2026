@@ -1,17 +1,23 @@
 ---
-import BigWordBottom from "@/components/partials/BigWordBottom.astro"
-import { navigation_footer } from "@/data/navigation_footer"
-import { cn } from "@/utils/cn"
-import { Icon } from "astro-icon/components"
-import Container from "./Container.astro"
+import BigWordBottom from "@/components/partials/BigWordBottom.astro";
+import { navigation_footer } from "@/data/navigation_footer";
+import { cn } from "@/utils/cn";
+import { Icon } from "astro-icon/components";
+import Container from "./Container.astro";
+
+interface Props {
+	bottomWords?: boolean;
+}
+
+const { bottomWords = true } = Astro.props;
 ---
 
-<footer>
+<footer class="bg-white">
 	<hr
 		class="h-px w-full border-0 bg-gradient-to-r from-transparent via-gray-200 to-transparent"
 	/>
 
-	<div class="py-8 bg-white">
+	<div class="py-8">
 		<Container>
 			<div
 				class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3
@@ -22,10 +28,10 @@ import Container from "./Container.astro"
 					[&>*:nth-child(3n)]:lg:justify-self-end"
 			>
 				{
-					navigation_footer.map(item => {
-						const columnKey = Object.keys(item).find(key => key.startsWith("colunm"))
-						// @ts-ignore
-						const links = columnKey ? item[columnKey] : []
+					navigation_footer.map((item) => {
+						const columnKey = Object.keys(item).find((key) => key.startsWith("colunm"));
+
+						const links = columnKey ? item[columnKey] : [];
 
 						return (
 							<div class="flex flex-col items-center lg:items-start">
@@ -33,7 +39,7 @@ import Container from "./Container.astro"
 
 								<nav class="flex flex-col gap-3 lg:items-start items-center">
 									{Array.isArray(links) &&
-										links.map(link => (
+										links.map((link) => (
 											<a
 												class={cn(
 													"text-zinc-700 flex items-center gap-1 transition-colors hover:text-zinc-900",
@@ -48,24 +54,28 @@ import Container from "./Container.astro"
 										))}
 								</nav>
 							</div>
-						)
+						);
 					})
 				}
 			</div>
 			<hr
-				class="h-px w-full border-0 bg-gradient-to-b from-transparent via-gray-200 to-transparent mb-8"
+				class="h-px w-full border-0 bg-linear-to-b from-transparent via-gray-200 to-transparent"
 			/>
 			<div class="flex flex-wrap items-center justify-center md:justify-between gap-3">
-				<span class="text-zinc-600">
+				<span class="text-zinc-600 font-medium">
 					&copy; {new Date().getFullYear()}
 				</span>
 			</div>
 		</Container>
 	</div>
-	<BigWordBottom
-		text="logo1337"
-		className="hue"
-		color1="from-green-500"
-		color2="to-red-500"
-	/>
+	{
+		bottomWords && (
+			<BigWordBottom
+				text="textttt"
+				className="hue"
+				color1="from-cyan-600"
+				color2="to-blue-600"
+			/>
+		)
+	}
 </footer>

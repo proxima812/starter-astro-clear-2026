@@ -1,18 +1,18 @@
 ---
-import { cn } from "@/utils/cn"
+import { cn } from "@/utils/cn";
 
 interface Props {
-	className?: string
-	color1?: string
-	color2?: string
-	text?: string
+	className?: string;
+	color1?: string;
+	color2?: string;
+	text?: string;
 }
 
-const { className, color1 = "from-zinc-500", color2 = "to-slate-500", text } = Astro.props
+const { className, color1 = "from-zinc-500", color2 = "to-slate-500", text } = Astro.props;
 ---
 
 <div
-	class="relative after:absolute after:inset-0 after:h-full after:bg-linear-to-b after:from-transparent after:to-white md:mt-12"
+	class="-mt-12 md:-mt-20 -z-[1] px-5 md:px-30 relative after:absolute after:inset-0 after:h-full after:bg-linear-to-b after:from-transparent after:to-white"
 >
 	<div class="overflow-hidden text-[clamp(1rem,90%,25rem)]">
 		<div
@@ -21,14 +21,15 @@ const { className, color1 = "from-zinc-500", color2 = "to-slate-500", text } = A
 				className,
 			)}
 		>
-			{text || "logotype"}
+			{text || "text"}
+			<!-- <span class="sr-only">Decoration/Декорация</span> -->
 		</div>
 		<div
 			class="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-[calc(50%+1.5rem)] w-full"
 		>
-			<div class="blur-layer blur-1"></div>
-			<div class="blur-layer blur-2"></div>
-			<div class="blur-layer blur-3"></div>
+			<div class="blur-layer blur-1 hidden md:block"></div>
+			<div class="blur-layer blur-2 hidden md:block"></div>
+			<div class="blur-layer blur-3 hidden md:block"></div>
 			<div class="blur-layer blur-4"></div>
 			<div class="blur-layer blur-5"></div>
 			<div class="blur-layer blur-6"></div>
@@ -125,32 +126,32 @@ const { className, color1 = "from-zinc-500", color2 = "to-slate-500", text } = A
 
 <script is:inline>
 	function fitText(el, { min = 20, max = 400 } = {}) {
-		if (!el || !el.parentElement) return
+		if (!el || !el.parentElement) return;
 
-		const parent = el.parentElement
+		const parent = el.parentElement;
 
 		const resize = () => {
-			el.style.fontSize = `${max}px`
+			el.style.fontSize = `${max}px`;
 
-			const ratio = parent.clientWidth / el.scrollWidth
-			const size = Math.max(min, Math.min(max, max * ratio))
+			const ratio = parent.clientWidth / el.scrollWidth;
+			const size = Math.max(min, Math.min(max, max * ratio));
 
-			el.style.fontSize = `${size}px`
-		}
+			el.style.fontSize = `${size}px`;
+		};
 
 		// resize observer > window resize
-		const ro = new ResizeObserver(resize)
-		ro.observe(parent)
+		const ro = new ResizeObserver(resize);
+		ro.observe(parent);
 
 		// после загрузки шрифтов
 		if (document.fonts) {
-			document.fonts.ready.then(resize)
+			document.fonts.ready.then(resize);
 		}
 
-		resize()
+		resize();
 	}
 
 	document
 		.querySelectorAll(".responsive-brand-text")
-		.forEach(el => fitText(el, { min: 24, max: 500 }))
+		.forEach((el) => fitText(el, { min: 24, max: 500 }));
 </script>

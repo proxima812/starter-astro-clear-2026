@@ -1,14 +1,24 @@
 ---
-import Menu from "@/components/Menu/Menu.astro"
-import Container from "./Container.astro"
-import Logo from "./Logo.astro"
+import Menu from "@/components/Menu/Menu.astro";
+import Container from "./Container.astro";
+import Logo from "./Logo.astro";
+
+interface Props {
+	fixed?: boolean;
+}
+const { fixed = true } = Astro.props;
 ---
 
-<header>
-	<div class="py-5 bg-white">
+<header
+	class={`${fixed ? "md:mb-0 mb-[100px] md:mx-0 md:mt-0 mt-5 mx-5 z-50 relative" : "relative"}`}
+>
+	<div
+		class={`${fixed ? "md:relative md:rounded-none rounded-2xl py-3 bg-white/50 backdrop-blur-[20px] backdrop-saturate-[180%] fixed md:w-full w-[calc(100vw-40px)] md:shadow-none shadow-2xs" : "py-5 rounded-2xl w-full bg-white"}`}
+	>
 		<Container class="flex items-center justify-between gap-x-3">
 			<Logo />
-			<Menu />
+			<span>между</span>
+			<Menu fixed />
 		</Container>
 	</div>
 	<hr

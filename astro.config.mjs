@@ -1,46 +1,29 @@
-import mdx from "@astrojs/mdx"
-import react from "@astrojs/react"
-import sitemap from "@astrojs/sitemap"
-import tailwindcss from "@tailwindcss/vite"
-import icon from "astro-icon"
-import metaTags from "astro-meta-tags"
-import { defineConfig } from "astro/config"
-import { config } from "./src/config"
-import indexNow from "./src/integrations/indexNow"
+import mdx from "@astrojs/mdx";
+import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
+import icon from "astro-icon";
+import metaTags from "astro-meta-tags";
+import { defineConfig } from "astro/config";
+import Sonda from "sonda/vite";
+import indexNow from "./src/integrations/indexNow";
+import { config } from "./src/main";
 
 export default defineConfig({
 	site: config.site.url,
-
-	output: "static",
-
-	svg: {
-		namespace: "svg",
+	build: {
+		sourcemap: true,
 	},
 
-	/**
-	 * ⭐ NEW Astro 5.16
-	 * Оптимизация SVG на этапе билда
-	 */
-	experimental: {
-		svgo: {
-			plugins: [
-				"preset-default",
-				"removeDimensions",
-				{
-					name: "removeViewBox",
-					active: false, // ❗ важно для responsive SVG
-				},
-			],
-		},
-	},
-
-	vite: {
-		plugins: [tailwindcss()],
-  },
+	trailingSlash: "always",
 
 	prefetch: {
 		defaultStrategy: "viewport",
 		prefetchAll: true,
+	},
+
+	vite: {
+		plugins: [tailwindcss(), Sonda()],
 	},
 
 	integrations: [
@@ -49,12 +32,13 @@ export default defineConfig({
 		icon(),
 		metaTags(),
 		react(),
+
 		indexNow({
-			key: "abcd1234efgh",
-			collections: ["posts", "pages"], // 🔥 astro:content
-			sitemapFile: "sitemap.xml",
-			maxUrls: 10000,
-			dryRun: false,
+			key: config.indexNow.key,
+			// true для реального проекта!
+			enabled: false,
 		}),
 	],
-})
+
+	output: "static",
+});
